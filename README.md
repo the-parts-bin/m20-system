@@ -14,11 +14,11 @@ included here as a git submodule, so clone with `--recursive` (or run
 
 | Directory | Repository | Contents |
 |---|---|---|
-| [`m20-core/`](m20-core/) | m20-core | the SoC: RTL, boot firmware, the runtime the programs link with (`runtime/`), the board tools |
-| [`m20-quake/`](m20-quake/) | m20-quake | Quake, from quakegeneric: the port and the span engine's driver |
+| [`core/`](core/) | m20-core | the SoC: RTL, boot firmware, the runtime the programs link with (`runtime/`), the board tools |
+| [`quake/`](quake/) | m20-quake | Quake, from quakegeneric: the port and the span engine's driver |
 
-A new game goes in beside them as `m20-<game>`, and into `GAMES` in the
-Makefile. It finds the core at `../m20-core`.
+A new game goes in beside them as `<game>/` (repository `m20-<game>`), and
+into `GAMES` in the Makefile. It finds the core at `../core`.
 
 ## Building
 

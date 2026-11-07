@@ -1,6 +1,6 @@
-[submodule "m20-core"]
-	path = m20-core
+[submodule "core"]
+	path = core
 	url = ../m20-core.git
-[submodule "m20-quake"]
-	path = m20-quake
+[submodule "quake"]
+	path = quake
 	url = ../m20-quake.git
