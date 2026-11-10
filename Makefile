@@ -2,10 +2,13 @@
 #   make              the core firmware, the game ports and the board tools
 #   make bitstream    the FPGA bitstream (the Gowin IDE: GOWIN_HOME, default ~/gowin/IDE)
 #   make flash        writes the bitstream and firmware to the board's flash
+#   make sdcard       the SD card: sdcard/out/card and sdcard/out/m20-sd.img
+#                     (sdcard/make_sdcard.sh; its options in SDCARD="...")
+#   make sync         sends what changed in sdcard/out/card to the card in the board
 #   make clean
 # The parts are git submodules; a missing one is checked out first.
 
-GAMES := quake
+GAMES := quake descent sshock openlara
 PARTS := core $(GAMES)
 TOOLS := core/tools/sdput core/tools/usbdiag
 
@@ -30,8 +33,14 @@ bitstream: submodules
 flash: submodules
 	core/build.sh --flash
 
+sdcard: submodules
+	sdcard/make_sdcard.sh $(SDCARD)
+
+sync: submodules
+	core/tools/sdput/sdput.py sync sdcard/out/card
+
 clean:
 	$(MAKE) -C core/firmware clean
 	for d in $(GAMES) $(TOOLS); do $(MAKE) -C $$d clean; done
 
-.PHONY: all submodules firmware $(GAMES) tools bitstream flash clean
+.PHONY: all submodules firmware $(GAMES) tools bitstream flash sdcard sync clean
