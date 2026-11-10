@@ -4,3 +4,12 @@
 [submodule "quake"]
 	path = quake
 	url = ../m20-quake.git
+[submodule "descent"]
+	path = descent
+	url = ../m20-descent.git
+[submodule "sshock"]
+	path = sshock
+	url = ../m20-sshock.git
+[submodule "openlara"]
+	path = openlara
+	url = ../m20-openlara.git
