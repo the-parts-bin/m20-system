@@ -20,6 +20,38 @@ Descent, System Shock and OpenLara also build at 320 × 240 (or 320 × 200);
 at 640 × 360 they're faster, because a 320-wide frame has to be doubled in
 software. Each part's README has the details and what's still missing.
 
+## Getting started
+
+**You need:** a Tang Nano 20K, a microSD card (exFAT; 1 GB holds everything
+with music), an HDMI monitor that takes 1280 × 720, and for the games a USB
+keyboard (and a mouse for System Shock). The board has no USB host
+sockets: wire one or two USB-A sockets to its pins, D− and D+ on pins 41
+and 42 (port 0) and 54 and 56 (port 1), 5 V and ground beside them, with
+15 kΩ from each data line to ground ([core/README.md](core/README.md#usb-host)).
+
+1. **Once per board: the HDMI clock.** The picture's clock comes from the
+   board's MS5351 clock generator, which is off as shipped. On the board's
+   USB serial port (the BL616's second interface, 115200 baud) press
+   Ctrl+X, Ctrl+C, Enter for its console and type `pll_clk O0=74250K -s`
+   (`-s` keeps it over power cycles; `choose uart` leaves the console).
+   Without it there's no picture.
+2. **Build and flash** (Linux; needs `gcc-riscv64-unknown-elf`,
+   `picolibc-riscv64-unknown-elf`, Python 3, `openFPGALoader` and Gowin EDA
+   V1.9.11.03 Education for the bitstream): `git clone --recursive`, then
+   `make`, `make bitstream` and `make flash`. Everything goes into the
+   board's SPI flash: the FPGA's bitstream and the firmware.
+3. **The SD card:** put each game's data in its `data/` directory (each
+   one's `data/README.md` says what; Quake's and Descent's shareware data
+   are downloaded), run `make sdcard`, and write `sdcard/out/m20-sd.img`
+   to the card (below).
+4. **Power up:** the board tests itself, plays a chime and shows a browser
+   of the card's programs (`QUAKE.BIN`, `DESCENT.BIN`, `DESC640.BIN`,
+   `SSHOCK.BIN`, `OPENLARA.BIN`, `LARA640.BIN`); arrows and Enter on a USB
+   keyboard or the serial terminal start one. `core/tools/run.py PROGRAM.bin`
+   uploads and runs a program over the serial port instead, and then acts
+   as a terminal (each port's README lists its keys; Ctrl-K switches the
+   span engine off and on in Descent, System Shock and OpenLara).
+
 ## Repositories
 
 This repository ties the parts together: each is a repository of its own,
