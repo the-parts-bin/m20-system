@@ -12,7 +12,7 @@
 #                   (default: quake/data/download/res/ID1/PAK0.PAK, then
 #                   quake/data/download/quake106.zip; see quake/data/README.md)
 #   --args LINE     Quake's command line, as QUAKE/m20args.txt (default: none,
-#                   the built-in one: E1M1); e.g. --args "+timedemo demo1"
+#                   the built-in one: the demo loop); e.g. --args "+timedemo demo1"
 #   --descent DIR   Descent shareware 1.4 (descent.hog, descent.pig); default:
 #                   descent/data, downloaded there if missing
 #   --shock DIR     System Shock's CD version: the SSHOCK directory (holds DATA/);
