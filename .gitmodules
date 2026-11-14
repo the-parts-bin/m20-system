@@ -10,6 +10,6 @@
 [submodule "sshock"]
 	path = sshock
 	url = ../m20-sshock.git
-[submodule "openlara"]
-	path = openlara
-	url = ../m20-openlara.git
+[submodule "trx"]
+	path = trx
+	url = ../m20-trx.git

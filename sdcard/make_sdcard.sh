@@ -17,8 +17,8 @@
 #                   descent/data, downloaded there if missing
 #   --shock DIR     System Shock's CD version: the SSHOCK directory (holds DATA/);
 #                   default: sshock/data/SSHOCK
-#   --openlara DIR  OpenLara's packed Tomb Raider data (.PKD, TITLE.SCR,
-#                   TRACKS.AD4); default: openlara/data/OPENLARA
+#   --tr1 DIR       Tomb Raider's DATA directory from the CD (.PHD, .PCX), for
+#                   TRX; default: trx/data/DATA
 #   --no-download   download nothing: Descent is left out if it isn't there
 #   --no-music      leave out the music (rendering it takes a while)
 #   --no-logs       System Shock without its audio logs and barks (61 MB less)
@@ -35,7 +35,7 @@ usage() { sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//'; }
 HERE=$(dirname "$(realpath "$0")")
 TOP=$(realpath "$HERE/..")
 OUT=$HERE/out
-PAK="" ARGS="" DESCENT="" SHOCK="" OPENLARA=""
+PAK="" ARGS="" DESCENT="" SHOCK="" TR1=""
 DOWNLOAD=1 MUSIC=1 IMAGE=1 SIZE="" SHOCK_OPTS=()
 while [ $# -gt 0 ]; do
     case $1 in
@@ -43,7 +43,7 @@ while [ $# -gt 0 ]; do
     --args) ARGS=$2; shift ;;
     --descent) DESCENT=$(realpath "$2"); shift ;;
     --shock) SHOCK=$(realpath "$2"); shift ;;
-    --openlara) OPENLARA=$(realpath "$2"); shift ;;
+    --tr1) TR1=$(realpath "$2"); shift ;;
     --no-download) DOWNLOAD=0 ;;
     --no-music) MUSIC=0 ;;
     --no-logs) SHOCK_OPTS+=(--no-logs) ;;
@@ -64,7 +64,7 @@ first() {
 [ -n "$PAK" ] || PAK=$(first "$TOP/quake/data/download/res/ID1/PAK0.PAK" "$TOP/quake/data/download/quake106.zip")
 [ -z "$PAK" ] || [ -f "$PAK" ] || { echo "$PAK: no such file" >&2; exit 1; }
 [ -n "$SHOCK" ] || SHOCK=$(first "$TOP/sshock/data/SSHOCK")
-[ -n "$OPENLARA" ] || OPENLARA=$(first "$TOP/openlara/data/OPENLARA")
+[ -n "$TR1" ] || TR1=$(first "$TOP/trx/data/DATA")
 [ -n "$DESCENT" ] || DESCENT=$(first "$TOP/descent/data/descent.pig")
 [ -z "$DESCENT" ] || [ -d "$DESCENT" ] || DESCENT=$(dirname "$DESCENT")
 
@@ -124,7 +124,7 @@ music() {
     fi
     cp -al "$MUS/$g/card/." "$CARD/"
 }
-for p in core quake descent sshock openlara; do
+for p in core quake descent sshock trx; do
     [ -f "$TOP/$p/Makefile" ] || [ -f "$TOP/$p/firmware/Makefile" ] ||
         { echo "$p/ is empty: git submodule update --init" >&2; exit 1; }
 done
@@ -192,20 +192,19 @@ else
     echo "System Shock left out: no data (--shock DIR, see sshock/data/README.md)" >&2
 fi
 
-if [ -n "$OPENLARA" ]; then
-    say "OpenLara"
-    for f in TITLE.PKD GYM.PKD LEVEL1.PKD LEVEL2.PKD TITLE.SCR; do
-        [ -f "$OPENLARA/$f" ] || { echo "missing: $OPENLARA/$f (see openlara/data/README.md)" >&2; exit 1; }
+if [ -n "$TR1" ]; then
+    say "Tomb Raider (TRX)"
+    for f in TITLE.PHD GYM.PHD LEVEL1.PHD TITLEH.PCX; do
+        [ -f "$TR1/$f" ] || { echo "missing: $TR1/$f (see trx/data/README.md)" >&2; exit 1; }
     done
-    program openlara openlara OPENLARA          # 320 x 240
-    make -C "$TOP/openlara" -j"$(nproc)" -s RES=640x360
-    cp -p "$TOP/openlara/build-640x360/openlara.bin" "$CARD/LARA640.BIN"
-    mkdir -p "$CARD/OPENLARA"
-    cp -p "$OPENLARA"/*.PKD "$OPENLARA/TITLE.SCR" "$CARD/OPENLARA/"
-    [ ! -f "$OPENLARA/TRACKS.AD4" ] || cp -p "$OPENLARA/TRACKS.AD4" "$CARD/OPENLARA/"
-    GAMES+=(OpenLara)
+    make -C "$TOP/trx" -j"$(nproc)" -s
+    cp -p "$TOP/trx/build-640x360-z-t-e/tomb1.bin" "$CARD/TOMB1.BIN"
+    mkdir -p "$CARD/TOMB1/DATA" "$CARD/TOMB1/cfg"
+    cp -p "$TR1"/* "$CARD/TOMB1/DATA/"
+    cp -p "$TOP/trx/bin/cfg"/*.json5 "$CARD/TOMB1/cfg/"
+    GAMES+=("Tomb Raider")
 else
-    echo "OpenLara left out: no data (--openlara DIR, see openlara/data/README.md)" >&2
+    echo "Tomb Raider left out: no data (--tr1 DIR, see trx/data/README.md)" >&2
 fi
 
 say "Card: $CARD"

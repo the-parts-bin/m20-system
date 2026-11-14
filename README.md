@@ -14,9 +14,9 @@ It runs four games, each with its textured walls drawn by the span engine
 | Quake | 640 × 360 | about 12 fps (`timedemo demo1`) | |
 | Descent | 640 × 360 | 21 fps (level 1) | 6 fps |
 | System Shock | 640 × 480 (its SVGA mode) | 10 fps (level 1) | 5 fps |
-| Tomb Raider (OpenLara) | 640 × 360 | 27 fps (the Caves) | 10 fps |
+| Tomb Raider (TRX) | 640 × 360 | 11 fps (Vilcabamba timedemo), 20 fps (Lost Valley) | 3 fps |
 
-Descent, System Shock and OpenLara also build at 320 × 240 (or 320 × 200);
+Descent and System Shock also build at 320 × 240 (or 320 × 200);
 at 640 × 360 they're faster, because a 320-wide frame has to be doubled in
 software. Each part's README has the details and what's still missing.
 
@@ -46,11 +46,11 @@ and 42 (port 0) and 54 and 56 (port 1), 5 V and ground beside them, with
    to the card (below).
 4. **Power up:** the board tests itself, plays a chime and shows a browser
    of the card's programs (`QUAKE.BIN`, `DESCENT.BIN`, `DESC640.BIN`,
-   `SSHOCK.BIN`, `OPENLARA.BIN`, `LARA640.BIN`); arrows and Enter on a USB
+   `SSHOCK.BIN`, `TOMB1.BIN`); arrows and Enter on a USB
    keyboard or the serial terminal start one. `core/tools/run.py PROGRAM.bin`
    uploads and runs a program over the serial port instead, and then acts
    as a terminal (each port's README lists its keys; Ctrl-K switches the
-   span engine off and on in Descent, System Shock and OpenLara).
+   span engine off and on in Descent, System Shock and Tomb Raider).
 
 ## Repositories
 
@@ -64,7 +64,7 @@ included here as a git submodule, so clone with `--recursive` (or run
 | [`quake/`](quake/) | m20-quake | Quake, from quakegeneric: the port and the span engine's driver |
 | [`descent/`](descent/) | m20-descent | Descent 1 (D1X Rebirth 0.40), from the m9b's port (m9b-descent), with the span engine |
 | [`sshock/`](sshock/) | m20-sshock | System Shock (Shockolate), from the m9b's port (m9b-sshock), at 640 × 480 with the span engine |
-| [`openlara/`](openlara/) | m20-openlara | Tomb Raider: OpenLara's fixed-point engine (the GBA renderer, in RGB565), with an m20 platform layer and the span engine |
+| [`trx/`](trx/) | m20-trx | Tomb Raider: TRX (the decompiled original, branch `m20`), with a software renderer, an m20 platform layer and the span engine (depth test, edge walk) |
 | [`sdcard/`](sdcard/) | (here) | `make_sdcard.sh`: the SD card's files and image |
 
 A new game goes in beside them as `<game>/` (repository `m20-<game>`), and
@@ -90,8 +90,8 @@ the shareware `PAK0.PAK` from Quake 1.06 (`quake106.zip`), by default from
 `quake/data/download/` (see [quake/data/README.md](quake/data/README.md)),
 or given with `--pak PAK0.PAK` or `--pak quake106.zip`. Descent's shareware
 data is downloaded if it isn't in `descent/data/`. System Shock needs the
-CD version (`sshock/data/SSHOCK`), OpenLara Tomb Raider's packed levels
-(`openlara/data/OPENLARA`). Descent's and System Shock's music is rendered
+CD version (`sshock/data/SSHOCK`), Tomb Raider the game's `DATA/`
+directory (`trx/data/DATA`, see [trx/data/README.md](trx/data/README.md)). Descent's and System Shock's music is rendered
 from the games' own files (core's `tools/midirender`) and kept in
 `sdcard/out/music/`. `make sync` writes what changed to the card in the
 board, without taking it out (core's `tools/sdput`).

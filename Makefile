@@ -8,7 +8,7 @@
 #   make clean
 # The parts are git submodules; a missing one is checked out first.
 
-GAMES := quake descent sshock openlara
+GAMES := quake descent sshock trx
 PARTS := core $(GAMES)
 TOOLS := core/tools/sdput core/tools/usbdiag
 
