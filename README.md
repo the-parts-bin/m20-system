@@ -1,13 +1,14 @@
 # m20: a RISC-V computer on the Tang Nano 20K
 
 m20 is a small computer built in the FPGA of Sipeed's Tang Nano 20K (a Gowin
-GW2AR-18): a VexiiRiscv CPU with a single-precision FPU at 54 MHz, the
+GW2AR-18): a VexiiRiscv CPU with a single-precision FPU at 60 MHz, the
 FPGA's 8 MB of embedded SDRAM, a hardware span engine, 1280 × 720 HDMI
 video with sound, two USB ports for keyboards and mice, and the SD card
 slot. It is the successor of m9b (the same SoC on the Tang Nano 9K).
 
 It runs four games, each with its textured walls drawn by the span engine
-(measured on the board):
+(Quake's monsters and weapon too), measured on the board (at 54 MHz, before
+60 MHz became the mainline: they're a little faster now):
 
 | Game | Screen | Span engine | CPU only |
 |---|---|---|---|
@@ -95,6 +96,37 @@ directory (`trx/data/DATA`, see [trx/data/README.md](trx/data/README.md)). Desce
 from the games' own files (core's `tools/midirender`) and kept in
 `sdcard/out/music/`. `make sync` writes what changed to the card in the
 board, without taking it out (core's `tools/sdput`).
+
+## Running the games on a PC
+
+Each game also builds as a 32-bit x86 Linux program from the same game and
+port sources (`gcc-multilib`; `libsdl2-dev:i386` for a window): the span
+engine is emulated in C (`core/firmware/span_emu.c`, the same pixels and
+depths as the hardware), and the program is laid out as on the board, its
+image, heap and the engine's buffers in the 8 MB at 0x800000, with the
+board's heap size. What doesn't fit on the board doesn't fit here, and the
+emulator reports what the engine would draw differently. It's for trying
+changes before they go to a board, not for playing (the clock is virtual by
+default, the same on every run).
+
+```
+make && make sdcard          # the board's builds (the heap sizes) and the card's files
+make host                    # the PC builds
+host/run.sh quake +map e1m1  # or descent, descent320, trx, sshock
+M20_STEPS=600 M20_SHOTS=300,600 host/run.sh trx      # headless, two screenshots
+```
+
+`host/run.sh` runs a game on `sdcard/out/card`'s files (`M20_CARD`
+otherwise), and puts what the game writes (settings, saves, screenshots)
+in `host/out/GAME/`, never in the card's tree. `M20_STEPS=N` stops after
+frame N, `M20_SHOTS=a,b` saves those frames, `M20_WINDOW=1` opens a window
+for Quake (TRX opens one unless `M20_STEPS`). Descent and System Shock run
+headless from scripts of timed keys and screenshots
+(`descent/tools/host/level1.txt`; `sshock/tools/host/newgame.txt`, the
+default, and `audiolog.txt`). At the exit each
+game prints the emulator's counters: `zero_spans`, `z_layout` and
+`z_stale` should be 0. The game's own README has the rest (its keys,
+scripts and checks).
 
 ## License
 

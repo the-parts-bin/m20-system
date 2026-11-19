@@ -5,6 +5,8 @@
 #   make sdcard       the SD card: sdcard/out/card and sdcard/out/m20-sd.img
 #                     (sdcard/make_sdcard.sh; its options in SDCARD="...")
 #   make sync         sends what changed in sdcard/out/card to the card in the board
+#   make host         the games' PC builds (the span engine emulated), run with
+#                     host/run.sh GAME on sdcard/out/card's files (see README.md)
 #   make clean
 # The parts are git submodules; a missing one is checked out first.
 
@@ -36,6 +38,14 @@ flash: submodules
 sdcard: submodules
 	sdcard/make_sdcard.sh $(SDCARD)
 
+# The PC builds take the board's heap size from its ELF: the board's first
+host: firmware $(GAMES)
+	$(MAKE) -C quake host
+	$(MAKE) -C descent host RES=640x360
+	$(MAKE) -C descent host
+	$(MAKE) -C trx host
+	$(MAKE) -C sshock host
+
 sync: submodules
 	core/tools/sdput/sdput.py sync sdcard/out/card
 
@@ -43,4 +53,4 @@ clean:
 	$(MAKE) -C core/firmware clean
 	for d in $(GAMES) $(TOOLS); do $(MAKE) -C $$d clean; done
 
-.PHONY: all submodules firmware $(GAMES) tools bitstream flash sdcard sync clean
+.PHONY: all submodules firmware $(GAMES) tools bitstream flash sdcard host sync clean
