@@ -9,13 +9,17 @@
 #               demo loop), e.g. +map e1m1 or +timedemo demo1
 #   descent     Descent 640 x 360; descent320 at 320 x 240. ARGS: [SCRIPT],
 #               a file of timed keys and screenshots (descent/tools/host/host.c;
-#               descent/tools/host/level1.txt starts level 1)
+#               descent/tools/host/level1.txt starts level 1). Without one it
+#               plays in a window (keyboard; F11 the span engine off/on, F12
+#               a picture); M20_WINDOW=1 also shows a script's run
 #   trx         Tomb Raider (TRX) 640 x 360. ARGS: none (the environment below)
 #   sshock      System Shock 640 x 480. ARGS: [SCRIPT], timed keys, clicks and
 #               screenshots (sshock/README.md; default sshock/tools/host/newgame.txt,
 #               a new game and a few moves; audiolog.txt plays an audio log).
-#               Its saves start afresh each run (the scripts' timings assume
-#               the intro), unless M20_KEEP=1
+#               With M20_WINDOW=1 it plays in a window (keyboard and mouse,
+#               F mouselook), no script unless one is given. Its saves start
+#               afresh each run (the scripts' timings assume the intro),
+#               unless M20_KEEP=1 (the default in a window)
 #
 # Environment:
 #   M20_CARD=dir     the card's file tree (default sdcard/out/card)
@@ -23,7 +27,8 @@
 #   M20_FRESH=1      start the game's writable copy afresh (its saves and settings go)
 # and each game's own variables, passed through: M20_STEPS=N (stop after frame
 # N, headless), M20_SHOTS=a,b,.. (screenshots of those frames, as fNNNNN.ppm in
-# DIR/GAME/), M20_WINDOW=1 (Quake: a window; TRX opens one unless M20_STEPS),
+# DIR/GAME/), M20_WINDOW=1 (a window: Quake, Shock; TRX opens one unless
+# M20_STEPS, Descent unless a script),
 # and the rest in each game's README (host harness).
 #
 # Nothing is written into the card's tree. Quake writes next to its data
@@ -101,13 +106,15 @@ sshock)
     BIN=$TOP/sshock/build-host/sshock-host
     need "$BIN" "make host"
     need "$CARD/SSHOCK" "make sdcard, or M20_CARD=..."
-    script=$TOP/sshock/tools/host/newgame.txt
-    [ $# -ge 1 ] && script=$(realpath "$1")
     # (the game's own files, prefs.txt, saves, go to OUTDIR/SSHOCK; the
     # screenshots and audio.wav to OUTDIR)
-    [ "${M20_KEEP:-0}" = 1 ] || rm -rf "$OUT/SSHOCK"
+    script=()
+    if [ $# -ge 1 ]; then script=("$(realpath "$1")")
+    elif [ "${M20_WINDOW:-0}" != 1 ]; then script=("$TOP/sshock/tools/host/newgame.txt"); fi
+    keep=${M20_KEEP:-$([ "${M20_WINDOW:-0}" = 1 ] && echo 1 || echo 0)}
+    [ "$keep" = 1 ] || rm -rf "$OUT/SSHOCK"
     cd "$OUT"
-    exec "$BIN" "$CARD" "$OUT" "$script"
+    M20_WINDOW=${M20_WINDOW:-0} exec "$BIN" "$CARD" "$OUT" "${script[@]}"
     ;;
 *)
     echo "run.sh: unknown game $GAME (quake, descent, descent320, trx, sshock)" >&2

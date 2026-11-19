@@ -113,6 +113,7 @@ default, the same on every run).
 make && make sdcard          # the board's builds (the heap sizes) and the card's files
 make host                    # the PC builds
 host/run.sh quake +map e1m1  # or descent, descent320, trx, sshock
+M20_WINDOW=1 host/run.sh sshock                     # play it in a window
 M20_STEPS=600 M20_SHOTS=300,600 host/run.sh trx      # headless, two screenshots
 ```
 
@@ -120,10 +121,12 @@ M20_STEPS=600 M20_SHOTS=300,600 host/run.sh trx      # headless, two screenshots
 otherwise), and puts what the game writes (settings, saves, screenshots)
 in `host/out/GAME/`, never in the card's tree. `M20_STEPS=N` stops after
 frame N, `M20_SHOTS=a,b` saves those frames, `M20_WINDOW=1` opens a window
-for Quake (TRX opens one unless `M20_STEPS`). Descent and System Shock run
-headless from scripts of timed keys and screenshots
-(`descent/tools/host/level1.txt`; `sshock/tools/host/newgame.txt`, the
-default, and `audiolog.txt`). At the exit each
+for Quake and System Shock (keyboard and mouse); TRX opens one unless
+`M20_STEPS`, Descent unless given a script. In a window the game runs at
+real speed with sound, your keys go to the USB keyboard the port reads,
+and F12 saves a picture. Headless, Descent and System Shock run from
+scripts of timed keys and screenshots (`descent/tools/host/level1.txt`;
+`sshock/tools/host/newgame.txt`, Shock's default, and `audiolog.txt`). At the exit each
 game prints the emulator's counters: `zero_spans`, `z_layout` and
 `z_stale` should be 0. The game's own README has the rest (its keys,
 scripts and checks).
