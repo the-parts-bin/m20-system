@@ -7,19 +7,19 @@ video with sound, two USB ports for keyboards and mice, and the SD card
 slot. It is the successor of m9b (the same SoC on the Tang Nano 9K).
 
 It runs four games, each with its textured walls drawn by the span engine
-(Quake's monsters and weapon too), measured on the board (at 54 MHz, before
-60 MHz became the mainline: they're a little faster now):
+(Quake's monsters and weapon too), measured on the board at 60 MHz
+(Descent's at 54 MHz, before 60 MHz became the mainline):
 
 | Game | Screen | Span engine | CPU only |
 |---|---|---|---|
-| Quake | 640 × 360 | about 12 fps (`timedemo demo1`) | |
+| Quake | 640 × 360 | 15 fps (`timedemo demo1`) | 3.7 fps |
 | Descent | 640 × 360 | 21 fps (level 1) | 6 fps |
-| System Shock | 640 × 480 (its SVGA mode) | 10 fps (level 1) | 5 fps |
-| Tomb Raider (TRX) | 640 × 360 | 11 fps (Vilcabamba timedemo), 20 fps (Lost Valley) | 3 fps |
+| System Shock | 640 × 480 (its SVGA mode) | 18 fps (level 1) | 5 fps |
+| Tomb Raider (TRX) | 640 × 360 | 13 fps (Vilcabamba timedemo), 20 fps (Lost Valley) | 3 fps |
 
-Descent and System Shock also build at 320 × 240 (or 320 × 200);
-at 640 × 360 they're faster, because a 320-wide frame has to be doubled in
-software. Each part's README has the details and what's still missing.
+All four run 640 pixels wide, a clear step up from m9b, where the games ran
+at their original 320 × 200. Each part's README has the details and what's
+still missing.
 
 ## Getting started
 
@@ -112,7 +112,7 @@ default, the same on every run).
 ```
 make && make sdcard          # the board's builds (the heap sizes) and the card's files
 make host                    # the PC builds
-host/run.sh quake +map e1m1  # or descent, descent320, trx, sshock
+host/run.sh quake +map e1m1  # or descent, trx, sshock
 M20_WINDOW=1 host/run.sh sshock                     # play it in a window
 M20_STEPS=600 M20_SHOTS=300,600 host/run.sh trx      # headless, two screenshots
 ```
