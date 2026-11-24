@@ -52,6 +52,9 @@ and 42 (port 0) and 54 and 56 (port 1), 5 V and ground beside them, with
    uploads and runs a program over the serial port instead, and then acts
    as a terminal (each port's README lists its keys; Ctrl-K switches the
    span engine off and on in Descent, System Shock and Tomb Raider).
+   Quake starts with its demo loop (Esc for the menu) unless the card has
+   `QUAKE/m20args.txt` (`make sdcard SDCARD="--args ..."`); the games keep
+   their settings and saves on the card.
 
 ## Repositories
 
@@ -112,7 +115,7 @@ default, the same on every run).
 ```
 make && make sdcard          # the board's builds (the heap sizes) and the card's files
 make host                    # the PC builds
-host/run.sh quake +map e1m1  # or descent, trx, sshock
+host/run.sh quake +map e1m1  # or descent, descent320, trx, sshock
 M20_WINDOW=1 host/run.sh sshock                     # play it in a window
 M20_STEPS=600 M20_SHOTS=300,600 host/run.sh trx      # headless, two screenshots
 ```
