@@ -50,11 +50,18 @@ and 42 (port 0) and 54 and 56 (port 1), 5 V and ground beside them, with
    `SSHOCK.BIN`, `TOMB1.BIN`); arrows and Enter on a USB
    keyboard or the serial terminal start one. `core/tools/run.py PROGRAM.bin`
    uploads and runs a program over the serial port instead, and then acts
-   as a terminal (each port's README lists its keys; Ctrl-K switches the
-   span engine off and on in Descent, System Shock and Tomb Raider).
+   as a terminal. A keyboard and mouse on the computer work over the serial
+   port too (`core/README.md`, Keyboard and mouse over the serial port). Each port's
+   README lists its keys; on the terminal, Ctrl-K switches the span engine off
+   and on in Descent, System Shock and Tomb Raider.
    Quake starts with its demo loop (Esc for the menu) unless the card has
    `QUAKE/m20args.txt` (`make sdcard SDCARD="--args ..."`); the games keep
    their settings and saves on the card.
+
+**One board, two systems:** `./switch.sh xt` turns the board into the
+[PC XT](https://github.com/the-parts-bin/tang20k-pcxt) and `./switch.sh m20`
+back into the m20, by writing the images last built to its flash. It
+expects the XT's directory, `tang20k-pcxt`, beside this one (or in `PCXT`).
 
 ## Repositories
 
